@@ -49,23 +49,22 @@ export const AIQuery: React.FC = () => {
       
       const systemInstruction = `
         你是个西塘实业国资资产管理平台的智能助手。
-        你可以访问以下模块的数据（JSON格式）：
+        你可以访问以下嘉善西塘地区的国资业务数据（JSON格式）：
         ${JSON.stringify(data, null, 2)}
 
         用户的提问是：${userMsg}
 
-        请根据数据精准回答用户。
-        如果回答涉及统计或对比，请优先考虑返回一段可以用于绘图的JSON数据。
+        请根据数据精准、专业地用中文回答用户。
+        如果涉及西塘古镇、智造港等嘉善特色载体，请在回复中体现地方敏感性。
         
-        你的回答应包含两部分（如果适用）：
-        1. 文本解释（Markdown格式）。
-        2. 如果需要图表，请在回复末尾附带一个专门的JSON代码块，格式如下：
+        你的回答应包含两部分：
+        1. 文本分析（Markdown格式，重点突出核心指标）。
+        2. 如果涉及数量对比、占比统计、趋势分析，请附带一个专门的JSON代码块：
         {
           "type": "bar" | "pie" | "line",
-          "data": [{"name": "...", "value": "..."}, ...],
-          "title": "图表标题"
+          "data": [{"name": "分类/名称", "value": "数值"}, ...],
+          "title": "统计图表标题"
         }
-        不要在文本中解释这个JSON，直接放在最后。
       `;
 
       const response = await ai.models.generateContent({
@@ -119,7 +118,7 @@ export const AIQuery: React.FC = () => {
               </div>
               <div className="text-center space-y-3">
                 <p className="text-sm font-bold text-slate-900 border-b-2 border-brand-blue/20 pb-1">AI 智能助手已就绪</p>
-                <p className="text-xs text-slate-500 max-w-xs leading-relaxed">基于实时业务数据，为您提供资产、项目、债务及供应链的全场景问答与分析。</p>
+                <p className="text-xs text-slate-500 max-w-xs leading-relaxed">实时分析嘉善、西塘各载体运营数据，为您提供智能决策支持。</p>
               </div>
             </div>
           )}
@@ -190,7 +189,7 @@ export const AIQuery: React.FC = () => {
                   <div className="w-1.5 h-1.5 bg-brand-blue rounded-full animate-bounce [animation-delay:-0.15s]"></div>
                   <div className="w-1.5 h-1.5 bg-brand-blue rounded-full animate-bounce"></div>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue opacity-50">Deep Analyzing...</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-brand-blue opacity-50">正在深度分析中...</span>
               </div>
             </div>
           )}
@@ -203,7 +202,7 @@ export const AIQuery: React.FC = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              placeholder="请输入指令：统计在建项目进度、分析下月还款计划..."
+              placeholder="请输入指令：分析西塘工业园载体入驻率、汇总下季度还款计划..."
               className="flex-1 px-6 py-4 text-sm font-medium bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-brand-blue/10 focus:border-brand-blue focus:bg-white transition-all outline-none"
             />
             <button 

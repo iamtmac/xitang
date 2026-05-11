@@ -4,7 +4,8 @@ import { AuthProvider, useAuth } from './lib/context/AuthContext';
 import { Layout } from './components/layout/Layout';
 import { Dashboard } from './pages/Dashboard';
 import { Assets } from './pages/Assets';
-import { Projects, Investment, SupplyChain, Office } from './pages/Modules';
+import { Projects } from './pages/Projects';
+import { Investment, SupplyChain, Office } from './pages/Modules';
 import { AIQuery } from './pages/AIQuery';
 import { LoginPage } from './pages/LoginPage';
 

@@ -9,7 +9,7 @@ export const Topbar: React.FC = () => {
   return (
     <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-10 sticky top-0">
       <div>
-        <h2 className="text-xs uppercase tracking-widest font-bold text-slate-400">Dashboard</h2>
+        <h2 className="text-xs uppercase tracking-widest font-bold text-slate-400">系统仪表盘</h2>
       </div>
       
       <div className="flex items-center gap-6">
@@ -21,7 +21,7 @@ export const Topbar: React.FC = () => {
         <div className="flex items-center gap-4 pl-6 border-l border-slate-100">
           <div className="text-right leading-tight">
             <p className="text-sm font-bold text-slate-900">{user?.displayName || '系统管理员 (测试模式)'}</p>
-            <p className="text-[10px] text-slate-500 font-medium">{user?.email || 'admin_test@xitang.gov.cn'}</p>
+            <p className="text-[10px] text-slate-500 font-medium">{user?.email || 'admin_test@xitangshiye.com.cn'}</p>
           </div>
           <div className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 shadow-sm">
             <UserIcon size={18} />

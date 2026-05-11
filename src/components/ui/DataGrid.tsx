@@ -44,7 +44,7 @@ export function DataGrid<T>({ columns, data, onRowClick, isLoading }: DataGridPr
       <div className="divide-y divide-slate-50">
         {data.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <p className="text-xs font-medium text-slate-400 uppercase tracking-widest">No records found</p>
+            <p className="text-xs font-medium text-slate-400 uppercase tracking-widest">暂无记录数据</p>
           </div>
         ) : (
           data.map((item: any, rowIdx) => (

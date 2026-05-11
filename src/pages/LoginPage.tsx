@@ -13,11 +13,11 @@ export const LoginPage: React.FC = () => {
       >
         <div className="text-center space-y-4">
           <div className="flex justify-center mb-2">
-            <div className="w-16 h-16 bg-brand-blue rounded-3xl flex items-center justify-center text-white font-bold text-3xl shadow-xl shadow-blue-200">XT</div>
+            <div className="w-16 h-16 bg-brand-blue rounded-3xl flex items-center justify-center text-white font-bold text-3xl shadow-xl shadow-blue-200">西实</div>
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">西塘实业资产平台</h1>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.3em] mt-1">State Assets Management</p>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.3em] mt-1">国资核心业务管理系统</p>
           </div>
         </div>
 
@@ -26,12 +26,12 @@ export const LoginPage: React.FC = () => {
             onClick={loginWithGoogle}
             className="w-full flex items-center justify-center gap-3 bg-brand-blue text-white py-4 px-6 rounded-2xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-100 group"
           >
-            <span className="font-bold text-sm tracking-wide">使用 Google 账号验证登录</span>
+            <span className="font-bold text-sm tracking-wide">进入系统 (测试模式)</span>
           </button>
           
           <div className="flex items-center gap-4">
             <div className="flex-1 h-[1px] bg-slate-100" />
-            <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">Security Protocol</span>
+            <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">安全验证</span>
             <div className="flex-1 h-[1px] bg-slate-100" />
           </div>
           

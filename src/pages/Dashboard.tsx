@@ -53,14 +53,14 @@ export const Dashboard: React.FC = () => {
           <span className="text-3xl font-black text-slate-900">¥128.4</span>
           <span className="text-sm font-medium text-slate-500">亿</span>
         </div>
-        <div className="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full self-start">+4.2% YoY</div>
+        <div className="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full self-start">同比 +4.2%</div>
       </div>
 
       <div className="col-span-3 row-span-1 bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
         <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">在建工程项目</div>
         <div className="flex items-baseline gap-2">
           <span className="text-3xl font-black text-slate-900">{stats.activeProjects}</span>
-          <span className="text-sm font-medium text-slate-500">个正在进行</span>
+          <span className="text-sm font-medium text-slate-500">个任务中</span>
         </div>
         <div className="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full self-start">8个处于验收阶段</div>
       </div>
@@ -80,7 +80,7 @@ export const Dashboard: React.FC = () => {
           <span className="text-3xl font-black text-slate-900">96.8</span>
           <span className="text-sm font-medium text-slate-500">%</span>
         </div>
-        <div className="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full self-start">优于全省平均水平</div>
+        <div className="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full self-start">系统运行良好</div>
       </div>
 
       {/* Main Content Area: AI Chat & Recent Leases */}
@@ -88,11 +88,11 @@ export const Dashboard: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">智能问数中心</h2>
-            <p className="text-sm text-slate-500 mt-1">自然语言查询，全库数据互通</p>
+            <p className="text-sm text-slate-500 mt-1">基于自然语言的资产数据动态查询系统</p>
           </div>
           <div className="flex gap-2">
-            <span className="px-3 py-1 bg-slate-50 rounded-lg text-[10px] font-bold text-slate-400 border border-slate-100"># 资产分类</span>
-            <span className="px-3 py-1 bg-slate-50 rounded-lg text-[10px] font-bold text-slate-400 border border-slate-100"># 贸易额</span>
+            <span className="px-3 py-1 bg-slate-50 rounded-lg text-[10px] font-bold text-slate-400 border border-slate-100"># 资产分布</span>
+            <span className="px-3 py-1 bg-slate-50 rounded-lg text-[10px] font-bold text-slate-400 border border-slate-100"># 投资收益</span>
           </div>
         </div>
         
@@ -100,38 +100,38 @@ export const Dashboard: React.FC = () => {
           <div className="w-16 h-16 bg-blue-100 text-brand-blue rounded-full flex items-center justify-center mb-2">
             <Sparkles size={32} />
           </div>
-          <p className="text-sm font-medium text-slate-900">欢迎使用 AI 智能助手</p>
-          <p className="text-xs text-slate-500 max-w-sm">您可以直接输入“统计闲置资产面积”或“查询本月债务到期计划”，系统将为您即时汇总数据并生成报表。</p>
-          <button className="px-6 py-2 bg-brand-blue text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-200">立即开始体验</button>
+          <p className="text-sm font-bold text-slate-900">欢迎使用 AI 智能问数助手</p>
+          <p className="text-xs text-slate-500 max-w-sm">您可以输入“统计西塘镇资产总面积”或“查询年度还款计划”，系统将自动解析全量业务数据。建议从资产登记开始您的操作。</p>
+          <button className="px-6 py-2 bg-brand-blue text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-200">立即开始查询</button>
         </div>
       </div>
 
       {/* Side Column: Alerts */}
       <div className="col-span-4 row-span-3 bg-white rounded-[2rem] border border-slate-200 p-6 flex flex-col shadow-sm">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-slate-900">待办提醒中心</h3>
-          <span className="text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full font-bold">5 紧急</span>
+          <h3 className="font-bold text-slate-900">实时预警中心</h3>
+          <span className="text-[10px] bg-red-500 text-white px-2 py-0.5 rounded-full font-bold">5 个事项</span>
         </div>
         <div className="space-y-4 flex-1">
           <AlertItem 
             type="error" 
-            title="合同到期预警" 
-            content="上海XX商贸有限公司租赁合同将于3个月后到期" 
+            title="租赁到期预警" 
+            content="西塘纽扣配件公司租赁合同将于3个月后到期，请及时跟进续签。" 
           />
           <AlertItem 
             type="warning" 
-            title="还本付息提醒" 
-            content="银行贷款 (L-029) 需在下月15日兑付本息 ¥800,000" 
+            title="债务兑付提醒" 
+            content="嘉善分行商业贷款 (L-029) 需在下月15日兑付本息。" 
           />
           <AlertItem 
             type="info" 
-            title="施工整改超时" 
-            content="西塘智造港2期项目有3项整改单已超过5天未回复" 
+            title="工程延期风险" 
+            content="西塘智造港2期项目有3项整改任务已超出系统设定时限。" 
           />
           <AlertItem 
             type="neutral" 
-            title="会议待参加" 
-            content="下午 14:00 资产管理部周会 - 议题：租赁政策优化" 
+            title="今日会议待办" 
+            content="14:00 实业大厦A302 - 议题：Q2季度资产核对专题会。" 
           />
         </div>
       </div>
@@ -140,16 +140,16 @@ export const Dashboard: React.FC = () => {
       <div className="col-span-4 row-span-2 bg-slate-900 rounded-[2rem] p-8 text-white shadow-2xl relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full -mr-16 -mt-16 blur-3xl transition-all group-hover:bg-blue-500/30"></div>
         <div className="flex justify-between items-start mb-6">
-          <h3 className="font-bold">供应链贸易看板</h3>
-          <span className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">LIVE DATA</span>
+          <h3 className="font-bold">贸易实时看板</h3>
+          <span className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">实时数据</span>
         </div>
         <div className="grid grid-cols-2 gap-8">
           <div className="space-y-2">
-            <div className="text-[10px] text-slate-400 uppercase font-bold">铝锭采购总量</div>
+            <div className="text-[10px] text-slate-400 uppercase font-bold">铝锭库存总量</div>
             <div className="text-2xl font-mono tracking-tighter">1,240.5 t</div>
           </div>
           <div className="space-y-2">
-            <div className="text-[10px] text-slate-400 uppercase font-bold">钢材销售均价</div>
+            <div className="text-[10px] text-slate-400 uppercase font-bold">钢材月均价格</div>
             <div className="text-2xl font-mono tracking-tighter text-green-400">¥4,120/t</div>
           </div>
           <div className="col-span-2 mt-4">
@@ -157,8 +157,8 @@ export const Dashboard: React.FC = () => {
               <div className="w-[70%] h-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
             </div>
             <div className="flex justify-between text-[10px] mt-2 text-slate-500 font-medium">
-              <span>当前库存占用 70%</span>
-              <span className="text-blue-400">仓储费核算中...</span>
+              <span>当前库容率 70%</span>
+              <span className="text-blue-400">核算中...</span>
             </div>
           </div>
         </div>
@@ -166,7 +166,7 @@ export const Dashboard: React.FC = () => {
 
       <div className="col-span-5 row-span-2 bg-white rounded-[2rem] border border-slate-200 p-8 shadow-sm">
         <div className="flex justify-between items-center mb-6">
-          <h3 className="font-bold text-slate-900">资产入驻情况</h3>
+          <h3 className="font-bold text-slate-900">核心资产状态图</h3>
           <div className="flex gap-1">
              <div className="w-2 h-2 rounded-full bg-slate-900"></div>
              <div className="w-2 h-2 rounded-full bg-slate-200"></div>
@@ -176,9 +176,9 @@ export const Dashboard: React.FC = () => {
         <div className="space-y-4">
           <DataGrid 
             columns={[
-              { header: '租客名称', accessor: 'tenantName' },
-              { header: '租金', accessor: (item: any) => `¥${(item.amount / 10000).toFixed(1)}万` },
-              { header: '状态', accessor: 'status', className: 'uppercase text-[9px] font-black' }
+              { header: '承租方', accessor: 'tenantName' },
+              { header: '年租金', accessor: (item: any) => `¥${(item.amount / 10000).toFixed(1)}万` },
+              { header: '合同状态', accessor: 'status', className: 'uppercase text-[9px] font-black' }
             ]}
             data={recentLeases.slice(0, 3)}
           />
@@ -190,10 +190,10 @@ export const Dashboard: React.FC = () => {
           <Clock size={40} className="text-brand-blue" />
         </div>
         <div>
-          <span className="font-bold text-slate-900 block">报表一键订阅</span>
-          <span className="text-[11px] text-slate-400 mt-1 block px-4">每周一自动发送资产日报至企业邮箱</span>
+          <span className="font-bold text-slate-900 block">数据报告订阅</span>
+          <span className="text-[11px] text-slate-400 mt-1 block px-4">系统每周一自动发送资产简报至您的邮箱</span>
         </div>
-        <button className="w-full py-3 bg-slate-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-slate-800 transition-colors">立即订阅服务</button>
+        <button className="w-full py-3 bg-slate-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.1em] hover:bg-slate-800 transition-colors">开启每周推送服务</button>
       </div>
     </div>
   );

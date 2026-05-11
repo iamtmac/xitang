@@ -31,10 +31,10 @@ export const Sidebar: React.FC = () => {
   return (
     <aside className="w-64 bg-white text-slate-600 flex flex-col h-screen sticky top-0 border-r border-slate-200">
       <div className="p-6 flex items-center gap-3">
-        <div className="w-10 h-10 bg-brand-blue rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200">XT</div>
+        <div className="w-10 h-10 bg-brand-blue rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200">西实</div>
         <div>
           <h1 className="font-bold text-slate-900 leading-none">西塘实业</h1>
-          <p className="text-[10px] uppercase opacity-50 tracking-widest mt-1">Asset Platform</p>
+          <p className="text-[10px] uppercase opacity-50 tracking-widest mt-1">资产管理平台</p>
         </div>
       </div>
       

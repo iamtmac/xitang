@@ -1,3 +1,58 @@
+interface FirebaseBlueprintConfig {
+  /**
+   * Defines the core data models or entities used in the application.
+   */
+  entities: {
+    [entityName: string]: EntityDefinition;
+  };
+  firestore?: FirestoreConfig;
+}
+
+/**
+ * Defines a single entity using JSON Schema (draft-07).
+ */
+interface EntityDefinition {
+  title: string;
+  description: string;
+  type: "object";
+  properties: {
+    [propertyName: string]: PropertyDefinition;
+  };
+  required?: string[];
+}
+
+/**
+ * Defines a single property of an entity.
+ */
+interface PropertyDefinition {
+  type: string;
+  format?: string;
+  description?: string;
+  enum?: any[];
+  $ref?: string;
+}
+
+/**
+ * Describes the structure of the Firestore database.
+ */
+interface FirestoreConfig {
+  /**
+   * An object where keys represent Firestore collection paths.
+   * Paths can include variables representing document IDs (e.g., `/races/{raceId}/registrations/{registrationId}`).
+   */
+  [collectionPath: string]: PathDefinition;
+}
+
+/**
+ * Defines the data stored at a Firestore path.
+ */
+interface PathDefinition {
+  /** A reference to an entity defined in `firebaseblueprint.entities`. */
+  schema: string | { $ref: string };
+  /** Explains the purpose of this collection/path. */
+  description: string;
+}
+*/
 {
   "entities": {
     "Asset": {
@@ -33,86 +88,96 @@
       },
       "required": ["assetId", "tenantName", "amount", "startDate", "endDate"]
     },
-    "Project": {
-      "title": "Project",
-      "description": "Construction project.",
+    "Utility": {
+      "title": "Utility",
+      "description": "Utility meter reading and billing.",
       "type": "object",
       "properties": {
-        "projectName": { "type": "string" },
-        "stage": { "type": "string", "enum": ["planning", "design", "construction", "inspection", "completed"] },
-        "investment": { "type": "number" },
-        "startDate": { "type": "string", "format": "date-time" },
-        "endDate": { "type": "string", "format": "date-time" },
-        "progress": { "type": "number" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      }
-    },
-    "Debt": {
-      "title": "Debt",
-      "description": "Investment debt management.",
-      "type": "object",
-      "properties": {
-        "type": { "type": "string", "enum": ["loan", "bond", "trust"] },
+        "assetName": { "type": "string" },
+        "type": { "type": "string", "enum": ["water", "electricity"] },
+        "reading": { "type": "number" },
         "amount": { "type": "number" },
-        "interestRate": { "type": "number" },
-        "repaymentDate": { "type": "string", "format": "date-time" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "billingPeriod": { "type": "string" },
+        "status": { "type": "string", "enum": ["paid", "unpaid"] }
       }
     },
-    "TradeRecord": {
-      "title": "Trade Record",
-      "description": "Supply chain trade record (Aluminum/Steel).",
+    "Valuation": {
+      "title": "Valuation",
+      "description": "Asset valuation report.",
       "type": "object",
       "properties": {
-        "category": { "type": "string", "enum": ["aluminum", "steel"] },
-        "type": { "type": "string", "enum": ["purchase", "sale"] },
-        "productName": { "type": "string" },
-        "quantity": { "type": "number" },
-        "unitPrice": { "type": "number" },
-        "totalAmount": { "type": "number" },
-        "date": { "type": "string", "format": "date-time" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "assetName": { "type": "string" },
+        "method": { "type": "string" },
+        "value": { "type": "number" },
+        "reportDate": { "type": "string" },
+        "agency": { "type": "string" },
+        "status": { "type": "string" }
       }
     },
-    "Meeting": {
-      "title": "Meeting",
-      "description": "Office meeting records.",
+    "Contract": {
+      "title": "Contract",
+      "description": "Contract archive and expiry management.",
       "type": "object",
       "properties": {
         "title": { "type": "string" },
-        "type": { "type": "string", "enum": ["weekly", "monthly", "topic"] },
-        "date": { "type": "string", "format": "date-time" },
-        "location": { "type": "string" },
-        "participants": { "type": "array", "items": { "type": "string" } },
-        "agenda": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "tenant": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string" }
       }
-    }
+    },
+    "Approval": {
+      "title": "Approval",
+      "description": "Workflow approval record.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "applicant": { "type": "string" },
+        "status": { "type": "string" },
+        "progress": { "type": "number" }
+      }
+    },
+    "Finance": {
+      "title": "Finance",
+      "description": "Finance billing and payment records.",
+      "type": "object",
+      "properties": {
+        "item": { "type": "string" },
+        "partner": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "Project": { "title": "Project", "type": "object", "properties": { "projectName": { "type": "string" }, "stage": { "type": "string" }, "investment": { "type": "number" }, "startDate": { "type": "string" }, "endDate": { "type": "string" }, "progress": { "type": "number" }, "createdAt": { "type": "string" } } },
+    "ProjectDoc": { "title": "Project Document", "type": "object", "properties": { "projectName": { "type": "string" }, "docName": { "type": "string" }, "category": { "type": "string" }, "version": { "type": "string" }, "uploadDate": { "type": "string" } } },
+    "ProjectChange": { "title": "Project Change", "type": "object", "properties": { "projectName": { "type": "string" }, "changeType": { "type": "string" }, "reason": { "type": "string" }, "costImpact": { "type": "number" }, "status": { "type": "string" } } },
+    "ProjectParticipant": { "title": "Project Participant", "type": "object", "properties": { "unitName": { "type": "string" }, "type": { "type": "string" }, "contact": { "type": "string" }, "phone": { "type": "string" }, "score": { "type": "number" } } },
+    "ProjectReport": { "title": "Project Report", "type": "object", "properties": { "unitName": { "type": "string" }, "reportType": { "type": "string" }, "title": { "type": "string" }, "reportDate": { "type": "string" }, "status": { "type": "string" } } },
+    "ProjectRectification": { "title": "Project Rectification", "type": "object", "properties": { "title": { "type": "string" }, "project": { "type": "string" }, "urgency": { "type": "string" }, "status": { "type": "string" }, "deadline": { "type": "string" } } },
+    "ProjectResettlement": { "title": "Project Resettlement", "type": "object", "properties": { "roomNumber": { "type": "string" }, "area": { "type": "number" }, "layout": { "type": "string" }, "status": { "type": "string" }, "tenant": { "type": "string" } } },
+    "Debt": { "title": "Debt", "type": "object", "properties": { "type": { "type": "string" }, "amount": { "type": "number" }, "interestRate": { "type": "number" }, "repaymentDate": { "type": "string" }, "createdAt": { "type": "string" } } },
+    "TradeRecord": { "title": "Trade Record", "type": "object", "properties": { "category": { "type": "string" }, "type": { "type": "string" }, "productName": { "type": "string" }, "quantity": { "type": "number" }, "unitPrice": { "type": "number" }, "totalAmount": { "type": "number" }, "date": { "type": "string" }, "createdAt": { "type": "string" } } },
+    "Meeting": { "title": "Meeting", "type": "object", "properties": { "title": { "type": "string" }, "type": { "type": "string" }, "date": { "type": "string" }, "location": { "type": "string" }, "participants": { "type": "array" }, "agenda": { "type": "string" }, "createdAt": { "type": "string" } } }
   },
   "firestore": {
-    "assets": {
-      "schema": "Asset",
-      "description": "Collection of assets managed by the platform."
-    },
-    "leases": {
-      "schema": "Lease",
-      "description": "Collection of lease contracts."
-    },
-    "projects": {
-      "schema": "Project",
-      "description": "Collection of construction projects."
-    },
-    "debts": {
-      "schema": "Debt",
-      "description": "Collection of debt records."
-    },
-    "trades": {
-      "schema": "TradeRecord",
-      "description": "Collection of supply chain trade records."
-    },
-    "meetings": {
-      "schema": "Meeting",
-      "description": "Collection of meeting records."
-    }
+    "assets": { "schema": "Asset", "description": "Collection of assets." },
+    "leases": { "schema": "Lease", "description": "Collection of leases." },
+    "utilities": { "schema": "Utility", "description": "Collection of utility bills." },
+    "valuations": { "schema": "Valuation", "description": "Collection of valuations." },
+    "contracts": { "schema": "Contract", "description": "Collection of contracts." },
+    "approvals": { "schema": "Approval", "description": "Collection of approvals." },
+    "finance": { "schema": "Finance", "description": "Collection of finance records." },
+    "projects": { "schema": "Project", "description": "Collection of projects." },
+    "project_docs": { "schema": "ProjectDoc", "description": "Collection of project documents." },
+    "project_changes": { "schema": "ProjectChange", "description": "Collection of project engineering changes." },
+    "project_participants": { "schema": "ProjectParticipant", "description": "Collection of participating units." },
+    "project_reports": { "schema": "ProjectReport", "description": "Collection of unit work reports." },
+    "project_rectifications": { "schema": "ProjectRectification", "description": "Collection of rectification orders." },
+    "project_resettlement": { "schema": "ProjectResettlement", "description": "Collection of resettlement housing info." },
+    "debts": { "schema": "Debt", "description": "Collection of debts." },
+    "trades": { "schema": "TradeRecord", "description": "Collection of trades." },
+    "meetings": { "schema": "Meeting", "description": "Collection of meetings." }
   }
 }

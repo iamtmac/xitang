@@ -71,18 +71,26 @@ const ModulePage: React.FC<{
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
-                {Object.keys(initialForm).map(key => (
-                  <div key={key} className={key === 'title' || key === 'projectName' ? 'col-span-2' : ''}>
-                    <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">{key}</label>
-                    <input 
-                      type={typeof initialForm[key] === 'number' ? 'number' : 'text'}
-                      className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none"
-                      value={form[key]}
-                      onChange={e => setForm({ ...form, [key]: e.target.type === 'number' ? Number(e.target.value) : e.target.value })}
-                      required
-                    />
-                  </div>
-                ))}
+                {Object.keys(initialForm).map(key => {
+                  const labels: Record<string, string> = {
+                    projectName: '项目名称', stage: '建设阶段', investment: '投资规模 (元)', progress: '当前进度 (%)', startDate: '开工日期',
+                    type: '业务类型', amount: '合同金额 (元)', interestRate: '执行利率 (%)', repaymentDate: '到期兑付日',
+                    category: '品类', productName: '规格型号', quantity: '贸易数量', unitPrice: '成交单价 (元)', totalAmount: '结算总额 (元)', date: '交易日期',
+                    title: '会议标题', date_meeting: '会议时间', location: '会议地点', agenda: '核心议题'
+                  };
+                  return (
+                    <div key={key} className={key === 'title' || key === 'projectName' || key === 'productName' ? 'col-span-2' : ''}>
+                      <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">{labels[key] || key}</label>
+                      <input 
+                        type={typeof initialForm[key] === 'number' ? 'number' : 'text'}
+                        className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none"
+                        value={form[key]}
+                        onChange={e => setForm({ ...form, [key]: e.target.type === 'number' ? Number(e.target.value) : e.target.value })}
+                        required
+                      />
+                    </div>
+                  );
+                })}
               </div>
               <button 
                 type="submit"
