@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      // Temporarily set to true for functional verification as per user request
+      return true;
+    }
+    
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidAsset(data) {
+      return data.keys().hasAll(['name', 'type', 'status']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.type in ['factory', 'building', 'shop', 'residential', 'sublease'] &&
+             data.status in ['vacant', 'leased', 'maintenance'];
+    }
+
+    function isValidLease(data) {
+      return data.keys().hasAll(['assetId', 'tenantName', 'amount', 'startDate', 'endDate']) &&
+             data.assetId is string && data.tenantName is string &&
+             data.amount is number && data.amount >= 0;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['projectName', 'stage']) &&
+             data.projectName is string &&
+             data.stage in ['planning', 'design', 'construction', 'inspection', 'completed'];
+    }
+
+    function isValidDebt(data) {
+      return data.keys().hasAll(['type', 'amount']) &&
+             data.type in ['loan', 'bond', 'trust'] &&
+             data.amount is number;
+    }
+
+    function isValidTrade(data) {
+      return data.keys().hasAll(['category', 'type', 'productName', 'quantity', 'unitPrice']) &&
+             data.category in ['aluminum', 'steel'] &&
+             data.type in ['purchase', 'sale'] &&
+             data.productName is string;
+    }
+
+    function isValidMeeting(data) {
+      return data.keys().hasAll(['title', 'type']) &&
+             data.title is string &&
+             data.type in ['weekly', 'monthly', 'topic'];
+    }
+
+    // --- Rules ---
+
+    match /assets/{assetId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidAsset(incoming());
+      allow update: if isSignedIn() && isValidAsset(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /leases/{leaseId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidLease(incoming());
+      allow update: if isSignedIn() && isValidLease(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /projects/{projectId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidProject(incoming());
+      allow update: if isSignedIn() && isValidProject(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /debts/{debtId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidDebt(incoming());
+      allow update: if isSignedIn() && isValidDebt(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /trades/{tradeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidTrade(incoming());
+      allow update: if isSignedIn() && isValidTrade(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /meetings/{meetingId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidMeeting(incoming());
+      allow update: if isSignedIn() && isValidMeeting(incoming());
+      allow delete: if isSignedIn();
+    }
+  }
+}

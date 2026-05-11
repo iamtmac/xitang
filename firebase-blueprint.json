@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "Asset": {
+      "title": "Asset",
+      "description": "Represents a state-owned asset like a factory, building, shop, etc.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["factory", "building", "shop", "residential", "sublease"] },
+        "location": { "type": "string" },
+        "floor": { "type": "string" },
+        "roomNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["vacant", "leased", "maintenance"] },
+        "area": { "type": "number" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "status"]
+    },
+    "Lease": {
+      "title": "Lease",
+      "description": "Lease contract for an asset.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string" },
+        "tenantName": { "type": "string" },
+        "amount": { "type": "number" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "terminated", "expired"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assetId", "tenantName", "amount", "startDate", "endDate"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Construction project.",
+      "type": "object",
+      "properties": {
+        "projectName": { "type": "string" },
+        "stage": { "type": "string", "enum": ["planning", "design", "construction", "inspection", "completed"] },
+        "investment": { "type": "number" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "progress": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Debt": {
+      "title": "Debt",
+      "description": "Investment debt management.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["loan", "bond", "trust"] },
+        "amount": { "type": "number" },
+        "interestRate": { "type": "number" },
+        "repaymentDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "TradeRecord": {
+      "title": "Trade Record",
+      "description": "Supply chain trade record (Aluminum/Steel).",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["aluminum", "steel"] },
+        "type": { "type": "string", "enum": ["purchase", "sale"] },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Office meeting records.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["weekly", "monthly", "topic"] },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "agenda": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "assets": {
+      "schema": "Asset",
+      "description": "Collection of assets managed by the platform."
+    },
+    "leases": {
+      "schema": "Lease",
+      "description": "Collection of lease contracts."
+    },
+    "projects": {
+      "schema": "Project",
+      "description": "Collection of construction projects."
+    },
+    "debts": {
+      "schema": "Debt",
+      "description": "Collection of debt records."
+    },
+    "trades": {
+      "schema": "TradeRecord",
+      "description": "Collection of supply chain trade records."
+    },
+    "meetings": {
+      "schema": "Meeting",
+      "description": "Collection of meeting records."
+    }
+  }
+}
