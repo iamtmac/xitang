@@ -1,14 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import { collection, onSnapshot, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, onSnapshot, addDoc } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { Asset } from '../types';
 import { DataGrid } from '../components/ui/DataGrid';
-import { Plus, Search, Filter } from 'lucide-react';
+import { Plus, Search, Filter, X } from 'lucide-react';
 
 export const Assets: React.FC = () => {
   const [assets, setAssets] = useState<Asset[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [showAdd, setShowAdd] = useState(false);
+  const [form, setForm] = useState({
+    name: '',
+    type: 'factory',
+    location: '',
+    floor: '',
+    roomNumber: '',
+    status: 'vacant',
+    area: 0,
+    description: ''
+  });
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, 'assets'), (snapshot) => {
@@ -21,19 +32,24 @@ export const Assets: React.FC = () => {
     return unsub;
   }, []);
 
-  const addSampleAsset = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     try {
       await addDoc(collection(db, 'assets'), {
-        name: `新厂房 ${assets.length + 1}`,
-        type: 'factory',
-        location: '西塘工业园',
-        floor: '1',
-        roomNumber: 'A101',
-        status: 'vacant',
-        area: 500,
-        description: '自动生成的测试资产',
+        ...form,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
+      });
+      setShowAdd(false);
+      setForm({
+        name: '',
+        type: 'factory',
+        location: '',
+        floor: '',
+        roomNumber: '',
+        status: 'vacant',
+        area: 0,
+        description: ''
       });
     } catch (e) {
       console.error(e);
@@ -41,7 +57,8 @@ export const Assets: React.FC = () => {
   };
 
   const filteredAssets = assets.filter(a => 
-    a.name.includes(search) || a.location.includes(search)
+    a.name?.toLowerCase().includes(search.toLowerCase()) || 
+    a.location?.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -52,7 +69,7 @@ export const Assets: React.FC = () => {
           <p className="text-xs font-mono uppercase opacity-50 mt-1">State-owned asset inventory</p>
         </div>
         <button 
-          onClick={addSampleAsset}
+          onClick={() => setShowAdd(true)}
           className="flex items-center gap-2 bg-[#141414] text-[#E4E3E0] px-4 py-2 text-sm font-mono hover:bg-[#2A2A2A] transition-colors"
         >
           <Plus size={16} />
@@ -102,6 +119,73 @@ export const Assets: React.FC = () => {
         ]}
         data={filteredAssets}
       />
+
+      {/* Add Asset Modal */}
+      {showAdd && (
+        <div className="fixed inset-0 bg-[#141414]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-lg border border-[#141414]/10 shadow-2xl p-8">
+            <div className="flex justify-between items-center mb-8">
+              <h3 className="text-xl font-serif italic">登记新资产</h3>
+              <button onClick={() => setShowAdd(false)} className="opacity-40 hover:opacity-100 transition-opacity">
+                <X size={20} />
+              </button>
+            </div>
+            
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="col-span-2">
+                  <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">资产名称</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none"
+                    value={form.name}
+                    onChange={e => setForm({ ...form, name: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">类型</label>
+                  <select 
+                    className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none appearance-none"
+                    value={form.type}
+                    onChange={e => setForm({ ...form, type: e.target.value as any })}
+                  >
+                    <option value="factory">厂房</option>
+                    <option value="building">楼宇</option>
+                    <option value="shop">商铺</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">面积 (m²)</label>
+                  <input 
+                    type="number" 
+                    className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none"
+                    value={form.area}
+                    onChange={e => setForm({ ...form, area: Number(e.target.value) })}
+                    required
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">详细位置</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none"
+                    value={form.location}
+                    onChange={e => setForm({ ...form, location: e.target.value })}
+                    required
+                  />
+                </div>
+              </div>
+              <button 
+                type="submit"
+                className="w-full bg-[#141414] text-white py-4 text-sm font-black uppercase tracking-widest hover:bg-[#2A2A2A] transition-colors"
+              >
+                确认登记
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

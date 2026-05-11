@@ -3,7 +3,8 @@ import { collection, query, limit, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { Asset, Project, Debt } from '../types';
 import { DataGrid } from '../components/ui/DataGrid';
-import { Building2, HardHat, TrendingDown, Clock, Sparkles } from 'lucide-react';
+import { Building2, HardHat, TrendingDown, Clock, Sparkles, Database } from 'lucide-react';
+import { seedDatabase } from '../lib/seed';
 
 export const Dashboard: React.FC = () => {
   const [stats, setStats] = useState({
@@ -16,6 +17,12 @@ export const Dashboard: React.FC = () => {
 
   useEffect(() => {
     const fetchStats = async () => {
+      // Auto-seed if empty
+      const assetsCheck = await getDocs(collection(db, 'assets'));
+      if (assetsCheck.empty) {
+        await seedDatabase();
+      }
+
       const assets = await getDocs(collection(db, 'assets'));
       const projects = await getDocs(collection(db, 'projects'));
       const debts = await getDocs(collection(db, 'debts'));

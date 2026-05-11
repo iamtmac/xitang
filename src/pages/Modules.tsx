@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { collection, onSnapshot } from 'firebase/firestore';
+import { collection, onSnapshot, addDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { Project, Debt, TradeRecord, Meeting } from '../types';
 import { DataGrid } from '../components/ui/DataGrid';
+import { Plus, X } from 'lucide-react';
 
 // --- Generic Module Page ---
 const ModulePage: React.FC<{ 
   title: string, 
   subtitle: string, 
   collectionName: string, 
-  columns: any[] 
-}> = ({ title, subtitle, collectionName, columns }) => {
+  columns: any[],
+  initialForm: any
+}> = ({ title, subtitle, collectionName, columns, initialForm }) => {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showAdd, setShowAdd] = useState(false);
+  const [form, setForm] = useState(initialForm);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, collectionName), (snapshot) => {
@@ -22,13 +26,74 @@ const ModulePage: React.FC<{
     return unsub;
   }, [collectionName]);
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await addDoc(collection(db, collectionName), {
+        ...form,
+        createdAt: new Date().toISOString()
+      });
+      setShowAdd(false);
+      setForm(initialForm);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-serif italic tracking-tight">{title}</h1>
-        <p className="text-xs font-mono uppercase opacity-50 mt-1">{subtitle}</p>
+    <div className="space-y-6 relative">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-serif italic tracking-tight">{title}</h1>
+          <p className="text-xs font-mono uppercase opacity-50 mt-1">{subtitle}</p>
+        </div>
+        <button 
+          onClick={() => setShowAdd(true)}
+          className="flex items-center gap-2 bg-[#141414] text-[#E4E3E0] px-4 py-2 text-sm font-mono hover:bg-[#2A2A2A] transition-colors"
+        >
+          <Plus size={16} />
+          <span>新增记录</span>
+        </button>
       </div>
+
       <DataGrid isLoading={loading} columns={columns} data={data} />
+
+      {/* Quick Add Modal */}
+      {showAdd && (
+        <div className="fixed inset-0 bg-[#141414]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-lg border border-[#141414]/10 shadow-2xl p-8">
+            <div className="flex justify-between items-center mb-8">
+              <h3 className="text-xl font-serif italic">新增{title}</h3>
+              <button onClick={() => setShowAdd(false)} className="opacity-40 hover:opacity-100 transition-opacity">
+                <X size={20} />
+              </button>
+            </div>
+            
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                {Object.keys(initialForm).map(key => (
+                  <div key={key} className={key === 'title' || key === 'projectName' ? 'col-span-2' : ''}>
+                    <label className="block text-[10px] font-mono uppercase opacity-40 mb-1">{key}</label>
+                    <input 
+                      type={typeof initialForm[key] === 'number' ? 'number' : 'text'}
+                      className="w-full bg-[#f8f8f8] border-none p-3 text-sm font-mono focus:ring-1 focus:ring-[#141414] outline-none"
+                      value={form[key]}
+                      onChange={e => setForm({ ...form, [key]: e.target.type === 'number' ? Number(e.target.value) : e.target.value })}
+                      required
+                    />
+                  </div>
+                ))}
+              </div>
+              <button 
+                type="submit"
+                className="w-full bg-[#141414] text-white py-4 text-sm font-black uppercase tracking-widest hover:bg-[#2A2A2A] transition-colors"
+              >
+                保存记录
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -38,6 +103,7 @@ export const Projects: React.FC = () => (
     title="项目建设" 
     subtitle="Construction & Project Management" 
     collectionName="projects"
+    initialForm={{ projectName: '', stage: 'planning', investment: 0, progress: 0, startDate: '' }}
     columns={[
       { header: '项目名称', accessor: 'projectName' },
       { header: '阶段', accessor: 'stage' },
@@ -53,6 +119,7 @@ export const Investment: React.FC = () => (
     title="投资管理" 
     subtitle="Debt & Financial Management" 
     collectionName="debts"
+    initialForm={{ type: 'loan', amount: 0, interestRate: 0, repaymentDate: '' }}
     columns={[
       { header: '债务类型', accessor: 'type' },
       { header: '金额', accessor: (item: any) => `¥${item.amount?.toLocaleString()}` },
@@ -67,6 +134,7 @@ export const SupplyChain: React.FC = () => (
     title="供应链管理" 
     subtitle="Aluminum & Steel Trading Ledger" 
     collectionName="trades"
+    initialForm={{ category: 'aluminum', type: 'purchase', productName: '', quantity: 0, unitPrice: 0, totalAmount: 0, date: '' }}
     columns={[
       { header: '品类', accessor: 'category' },
       { header: '类型', accessor: 'type' },
@@ -84,6 +152,7 @@ export const Office: React.FC = () => (
     title="办公管理" 
     subtitle="Meetings & Office Administration" 
     collectionName="meetings"
+    initialForm={{ title: '', type: 'monthly', date: '', location: '', agenda: '' }}
     columns={[
       { header: '会议标题', accessor: 'title' },
       { header: '类型', accessor: 'type' },
